@@ -2,11 +2,7 @@ import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 
 export type Screen =
-  | "landing"
-  | "proposal"
-  | "location"
-  | "results"
-  | "not-found";
+  "landing" | "proposal" | "location" | "results" | "not-found";
 
 const PATH_TO_SCREEN: Record<string, Screen> = {
   "/": "landing",

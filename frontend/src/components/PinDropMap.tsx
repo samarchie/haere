@@ -142,7 +142,7 @@ export function PinDropMap({
     );
   }
 
-  async function useThisLocation() {
+  async function confirmThisLocation() {
     const map = mapRef.current;
     if (!map || confirming) return;
     setConfirming(true);
@@ -220,7 +220,7 @@ export function PinDropMap({
         />
         <Button
           className="shrink-0"
-          onClick={useThisLocation}
+          onClick={confirmThisLocation}
           disabled={confirming}
         >
           Use this location
