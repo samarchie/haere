@@ -486,6 +486,58 @@ describe("Results", () => {
     ).not.toBeInTheDocument();
   });
 
+  it.each([
+    ["2999-01-01T00:00:00Z", "Public consultation is open"],
+    ["2000-01-01T00:00:00Z", "Public consultation has closed on this proposal"],
+  ])(
+    "hides the consultation link when its page is gone (closes %s)",
+    async (closesAt, heading) => {
+      vi.spyOn(manifestData, "fetchManifest").mockResolvedValue({
+        city: { id: "canterbury", name: "Canterbury", center: null },
+        analysis: {
+          id: "remove-135",
+          title: "Test proposal",
+          description: "",
+          consultation: { closesAt, url: null },
+        },
+        hexagonResolution: 8,
+        hexCount: 1,
+        percentiles: [50],
+        encoding: {
+          dtype: "uint8",
+          bytesPerValue: 1,
+          byteOrder: "little",
+          unreachable: 255,
+        },
+        scenarios: [
+          {
+            calendarType: "weekday",
+            calendarTypeLabel: "Weekday",
+            timeWindow: "am_peak",
+            timeWindowLabel: "AM peak",
+            start: "07:00",
+            end: "09:00",
+            variants: {
+              baseline: { "50": "am-baseline.bin" },
+              modified: { "50": "am-modified.bin" },
+            },
+          },
+        ],
+      });
+
+      render(
+        <WizardStateProvider>
+          <Results />
+        </WizardStateProvider>,
+      );
+
+      await waitFor(() => screen.getByText(heading));
+      expect(
+        screen.queryByRole("link", { name: /have your say|see the proposal/i }),
+      ).not.toBeInTheDocument();
+    },
+  );
+
   it("matches the proposal identity by cityId AND analysisId, not analysisId alone", async () => {
     const appendSpy = vi.spyOn(resultsHistory, "appendHistoryEntry");
     vi.spyOn(analysisCatalogue, "fetchAnalyses").mockResolvedValue([

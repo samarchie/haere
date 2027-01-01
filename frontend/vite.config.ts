@@ -3,6 +3,7 @@ import path from "node:path";
 import react from "@vitejs/plugin-react";
 import type { Connect, Plugin } from "vite";
 import { defineConfig } from "vite";
+import { findDeadLinks } from "./scripts/deadLinks.mjs";
 
 function serveOutputData(): Plugin {
   const outputRoot = path.resolve(import.meta.dirname, "../output");
@@ -54,17 +55,24 @@ function serveOutputData(): Plugin {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), serveOutputData()],
-  optimizeDeps: {
-    // maplibre-gl loads its own worker as a separate chunk at runtime; Vite's
-    // dependency pre-bundling breaks that reference (404s on
-    // maplibre-gl-worker.mjs), so it's excluded from pre-bundling.
-    exclude: ["maplibre-gl"],
-  },
-  test: {
-    environment: "jsdom",
-    globals: true,
-    setupFiles: ["./src/setupTests.ts"],
-  },
+export default defineConfig(async ({ command }) => {
+  const dataBaseUrl = process.env.VITE_DATA_BASE_URL;
+  const deadLinks =
+    command === "build" && dataBaseUrl ? await findDeadLinks(dataBaseUrl) : [];
+
+  return {
+    plugins: [react(), serveOutputData()],
+    define: { __DEAD_LINKS__: JSON.stringify(deadLinks) },
+    optimizeDeps: {
+      // maplibre-gl loads its own worker as a separate chunk at runtime; Vite's
+      // dependency pre-bundling breaks that reference (404s on
+      // maplibre-gl-worker.mjs), so it's excluded from pre-bundling.
+      exclude: ["maplibre-gl"],
+    },
+    test: {
+      environment: "jsdom",
+      globals: true,
+      setupFiles: ["./src/setupTests.ts"],
+    },
+  };
 });
