@@ -11,7 +11,8 @@ export interface EncodingInfo {
 
 export interface Consultation {
   closesAt: string;
-  url: string;
+  /** Null when the consultation page no longer exists. */
+  url: string | null;
 }
 
 export interface AnalysisInfo {
@@ -86,6 +87,10 @@ interface RawManifest {
   scenarios: RawScenario[];
 }
 
+// Browsers can't read another site's status code, so vite.config.ts finds the
+// dead consultation links at build time.
+declare const __DEAD_LINKS__: string[];
+
 // Manifests are static per deploy, so callers that check the same
 // city/analysis repeatedly (e.g. matchingCityIds across every proposal) share
 // one in-flight/resolved fetch instead of re-downloading it each time.
@@ -115,7 +120,9 @@ async function fetchManifestUncached(
       consultation: raw.analysis.consultation
         ? {
             closesAt: raw.analysis.consultation.closes_at,
-            url: raw.analysis.consultation.url,
+            url: __DEAD_LINKS__.includes(raw.analysis.consultation.url)
+              ? null
+              : raw.analysis.consultation.url,
           }
         : null,
     },

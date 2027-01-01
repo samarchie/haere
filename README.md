@@ -99,6 +99,8 @@ npm run lint          # biome check
 
 By default the app reads data from `/data` locally. In production, `VITE_DATA_BASE_URL` is set as a Cloudflare Pages build environment variable to point at the hosted result data, so no `.env` file is needed for local dev.
 
+Production builds also check each published consultation URL and hide the link if its page returns 404 or 410. A link that dies later is hidden on the next deploy.
+
 
 ## License
 

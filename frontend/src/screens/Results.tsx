@@ -713,7 +713,7 @@ export function Results() {
         })()}
       </div>
 
-      {manifest.analysis.consultation?.url &&
+      {manifest.analysis.consultation &&
         (() => {
           const consultationOpen = isConsultationOpen(
             manifest.analysis.consultation,
@@ -724,15 +724,17 @@ export function Results() {
                 <p className="mb-1 text-[13px] font-extrabold text-ink-soft">
                   Public consultation has closed on this proposal
                 </p>
-                <a
-                  href={manifest.analysis.consultation.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="sd-focus inline-flex items-center gap-1 text-[11.5px] font-bold text-kotare-blue"
-                >
-                  See the proposal
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                {manifest.analysis.consultation.url && (
+                  <a
+                    href={manifest.analysis.consultation.url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="sd-focus inline-flex items-center gap-1 text-[11.5px] font-bold text-kotare-blue"
+                  >
+                    See the proposal
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
             );
           }
@@ -747,15 +749,17 @@ export function Results() {
               <p className="mb-3 text-[11.5px] text-white/85">
                 Have your say on this proposal before it's decided.
               </p>
-              <a
-                href={manifest.analysis.consultation.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="flex h-9 w-full items-center justify-center gap-1.5 rounded-md bg-white text-[12.5px] font-extrabold text-kotare-navy"
-              >
-                Have your say
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              {manifest.analysis.consultation.url && (
+                <a
+                  href={manifest.analysis.consultation.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="flex h-9 w-full items-center justify-center gap-1.5 rounded-md bg-white text-[12.5px] font-extrabold text-kotare-navy"
+                >
+                  Have your say
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              )}
             </div>
           );
         })()}
