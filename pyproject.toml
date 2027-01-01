@@ -41,7 +41,9 @@ target-version = "py314"
 extend-select = ["I"]
 
 [tool.pytest.ini_options]
-addopts = "-v --cov=backend --cov-report=term-missing --tb=short"
+# pytest's faulthandler plugin removes the JVM's SIGSEGV handler when it shuts
+# down, so the process segfaults as r5py's JVM exits.
+addopts = "-v --cov=backend --cov-report=term-missing --tb=short -p no:faulthandler"
 markers = [
     "jvm: starts a real JVM through r5py. Slow and skipped by default; run with `RUN_JVM_TESTS=1 uv run pytest backend/tests/test_jvm.py`.",
 ]
