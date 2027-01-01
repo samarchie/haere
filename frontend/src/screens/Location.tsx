@@ -74,8 +74,7 @@ export function fieldStatusText(row: FieldRow): string | null {
 }
 
 export type OriginRouting =
-  | { type: "in-area" }
-  | { type: "reroute"; search: string };
+  { type: "in-area" } | { type: "reroute"; search: string };
 
 export async function resolveOriginRouting(
   point: GeocodeResult,
